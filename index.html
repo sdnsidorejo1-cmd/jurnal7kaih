@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal 7 Kebiasaan Anak Indonesia Hebat</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+ <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM4 4l16 16"/></symbol>
+ <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+ <symbol id="i-orang" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+ <symbol id="i-grup" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 5a3.5 3.5 0 010 7M18 14c2 1 3.500 3 4 6"/></symbol>
+ <symbol id="i-buku" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></symbol>
+ <symbol id="i-bintang" viewBox="0 0 24 24"><path d="M12 3l2.8 5.800 6.2.900-4.500 4.400 1 6.200L12 17.300l-5.500 3 1-6.200L3 9.700l6.200-.900z"/></symbol>
+ <symbol id="i-pena" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+ <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+ <symbol id="i-atur" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+ <symbol id="i-titik" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+ <symbol id="i-bangun" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4 13H2M22 13h-2M5 6l2 2M19 6l-2 2M3 20h18"/></symbol>
+ <symbol id="i-ibadah" viewBox="0 0 24 24"><path d="M12 21C5 16 3 12.500 3 9a4.500 4.500 0 019-1.500A4.500 4.500 0 0121 9c0 3.500-2 7-9 12z"/></symbol>
+ <symbol id="i-olahraga" viewBox="0 0 24 24"><circle cx="14" cy="5" r="2"/><path d="M5 11l4-3 4 2 2 4h4M13 10l-3 5 4 3v4M10 15l-3 4H3"/></symbol>
+ <symbol id="i-makan" viewBox="0 0 24 24"><path d="M12 8c-3-3-8-1-8 4s4 10 8 8c4 2 8-3 8-8s-5-7-8-4zM12 8c0-3 2-5 4-5"/></symbol>
+ <symbol id="i-masyarakat" viewBox="0 0 24 24"><path d="M3 12l4-4 5 2 5-2 4 4-7 7-2-2-2 2zM12 10l-3 3 2 2 3-2"/></symbol>
+ <symbol id="i-tidur" viewBox="0 0 24 24"><path d="M20 15A9 9 0 019 4a9 9 0 1011 11zM15 4h5l-5 6h5"/></symbol>
+</svg>
+
+<!-- ===== BLOK: LOGIN ===== -->
+<div id="halaman-login">
+ <section class="panel-brand">
+  <div class="baris"><div id="logo-publik"></div><div><strong id="sekolah-publik">UPT SD NEGERI SIDOREJO 1 TUBAN</strong><div class="redup">Tahun Ajaran <span id="ta-publik">-</span></div></div></div>
+  <h1>JURNAL 7 KEBIASAAN ANAK INDONESIA HEBAT</h1>
+  <div class="grid-dua">
+   <div class="kartu"><span class="angka" id="publik-siswa">-</span>siswa sudah mengisi jurnal</div>
+   <div class="kartu"><span class="angka" id="publik-persen">-</span>pembiasaan sudah terbiasa</div>
+  </div>
+  <div class="kartu"><h3>Progres pembiasaan per bulan</h3><p class="redup" id="publik-status">Memuat...</p><div class="wadah-grafik"><canvas id="grafik-publik"></canvas></div></div>
+ </section>
+ <section class="panel-form">
+  <form id="form-login" class="tumpuk">
+   <h2>Masuk</h2>
+   <div class="pilih-role">
+    <button type="button" class="tombol aktif" data-role="Siswa">Siswa</button>
+    <button type="button" class="tombol" data-role="Guru">Guru</button>
+    <button type="button" class="tombol" data-role="Admin">Admin</button>
+   </div>
+   <div id="login-username" class="tumpuk disembunyikan">
+    <label class="medan">Username<input id="input-username" class="input-teks" autocomplete="username" autocapitalize="none"></label>
+   </div>
+   <div id="login-siswa" class="tumpuk">
+    <label class="medan">Pilih Kelas<select id="login-kelas" class="input-teks"><option value="">-- Pilih kelas --</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select></label>
+    <label class="medan">Pilih Nama Siswa<select id="login-siswa-pilih" class="input-teks" disabled><option value="">-- Pilih kelas dahulu --</option></select></label>
+   </div>
+   <div class="medan"><label for="input-password">Password</label>
+    <div class="wadah-input-password">
+     <input type="password" id="input-password" class="input-teks" required autocomplete="current-password">
+     <button type="button" class="btn-intip-password" onclick="togglePassword('input-password', this)" title="Lihat password" aria-label="Lihat password"><svg class="ikon-intip"><use href="#icon-eye"></use></svg></button>
+    </div>
+   </div>
+   <button class="tombol tombol-utama" id="btn-login">Masuk sebagai Siswa</button>
+  </form>
+ </section>
+ <p class="jejak-pembuat jejak-login">Dibuat oleh: AHMAD SHOLEH, S.Pd.</p>
+</div>
+
+<!-- ===== BLOK: LAYOUT ===== -->
+<div id="halaman-utama" class="disembunyikan">
+ <header class="bilah-atas-hp"><strong>Jurnal 7 KAIH</strong><span id="nama-hp" data-kosongkan></span><button class="tombol tombol-kecil" data-aksi="ganti-pw">Password</button><button class="tombol tombol-kecil" data-aksi="keluar">Keluar</button></header>
+ <aside class="sidebar">
+  <div class="merek"><div id="logo-samping"></div><div><h3>Jurnal 7 KAIH</h3><div class="redup" id="sekolah-samping"></div></div></div>
+  <nav id="nav-samping" class="tumpuk" data-kosongkan></nav>
+  <div class="bawah-sidebar"><div class="redup" id="info-pengguna" data-kosongkan></div><button class="tombol" data-aksi="ganti-pw">Ganti Password</button><button class="tombol tombol-bahaya" data-aksi="keluar">Keluar</button></div>
+ </aside>
+ <main class="area-konten">
+  <section id="hal-dashboard" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><div><h2>Dashboard</h2><div class="redup" id="sub-dashboard" data-kosongkan></div></div><button class="tombol" data-aksi="muat-ulang">Muat ulang</button></div>
+   <div class="kartu bilah-alat"><label class="medan" id="wadah-d-kelas">Kelas<select id="d-kelas" class="input-teks"></select></label><label class="medan">Bulan<select id="d-bulan" class="input-teks"></select></label><label class="medan">Tahun ajaran<select id="d-ta" class="input-teks"></select></label></div>
+   <div id="angka-dashboard" class="grid-angka" data-kosongkan></div>
+   <div class="grid-dua">
+    <div class="kartu"><h3>Sudah dan belum terbiasa per bulan (%)</h3><div class="wadah-grafik"><canvas id="grafik-bulan"></canvas></div></div>
+    <div class="kartu"><h3>Sudah terbiasa per kebiasaan (%)</h3><div class="wadah-grafik"><canvas id="grafik-habit"></canvas></div></div>
+    <div class="kartu"><h3>Rekap per kelas (%)</h3><div class="wadah-grafik"><canvas id="grafik-kelas"></canvas></div></div>
+    <div class="kartu"><h3>Perkembangan siswa (%)</h3><select id="d-siswa" class="input-teks" aria-label="Pilih siswa"></select><div class="wadah-grafik"><canvas id="grafik-siswa"></canvas></div></div>
+   </div>
+   <p class="redup">Grafik berasal dari rekap penilaian bulanan. Bulan yang kosong berarti belum ada penilaian Final.</p>
+  </section>
+
+  <section id="hal-guru" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Data Guru</h2><div class="baris"><button class="tombol" id="btn-ekspor-guru">Unduh Excel</button><button class="tombol tombol-utama" data-aksi="guru-form">Tambah Guru</button></div></div>
+   <div class="kartu bilah-alat"><label class="medan">Cari nama atau NIP<input id="cari-guru" class="input-teks" type="search"></label><label class="medan">Kelas<select id="g-kelas" class="input-teks"></select></label></div>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>No.</th><th>Nama Guru</th><th>NIP</th><th>Kelas</th><th>Username</th><th>Password</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tabel-guru"></tbody></table></div>
+  </section>
+
+  <section id="hal-siswa" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Data Siswa</h2><div class="baris"><button class="tombol" id="btn-ekspor-siswa">Unduh Excel</button><button class="tombol" data-aksi="reset-kelas">Reset Password Sekelas</button><button class="tombol tombol-utama" data-aksi="siswa-form">Tambah Siswa</button></div></div>
+   <div id="tab-siswa" class="tab-kelas" data-kosongkan></div>
+   <div class="kartu"><label class="medan">Cari nama atau No. Induk<input id="cari-siswa" class="input-teks" type="search"></label></div>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>No.</th><th>No. Induk</th><th>Nama</th><th>L/P</th><th>Agama</th><th>Username</th><th>Password</th><th>Aksi</th></tr></thead><tbody id="tabel-siswa"></tbody></table></div>
+  </section>
+
+  <section id="hal-jurnal" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Pemantauan Jurnal</h2><div class="aksi-cetak"><button class="tombol" data-aksi="cetak-jurnal-pdf">CETAK JURNAL HARIAN (PDF)</button><button class="tombol tombol-utama" data-aksi="cetak-jurnal-excel">REKAP JURNAL MINGGUAN (EXCEL)</button></div></div>
+   <form id="form-filter-jurnal" class="kartu bilah-alat">
+    <label class="medan">Tanggal<input id="j-tanggal" type="date" class="input-teks"></label>
+    <label class="medan">Minggu<select id="j-minggu" class="input-teks"></select></label>
+    <label class="medan">Bulan<select id="j-bulan" class="input-teks"></select></label>
+    <label class="medan">Tahun<select id="j-tahun" class="input-teks"></select></label>
+    <label class="medan">Kelas<select id="j-kelas" class="input-teks"></select></label>
+    <label class="medan">Nama siswa<select id="j-siswa" class="input-teks"></select></label>
+    <label class="medan">Status<select id="j-status" class="input-teks"><option value="">Semua</option><option>Lengkap</option><option>Belum Lengkap</option><option>Belum Mengisi</option></select></label>
+    <button class="tombol tombol-utama" id="btn-jurnal">Tampilkan</button>
+   </form>
+   <p class="redup" id="info-jurnal" data-kosongkan></p>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>No.</th><th>No. Induk</th><th>Nama Siswa</th><th>Kelas</th><th>Tanggal</th><th>Pengisian</th><th>TTD Wali</th><th>Nilai</th><th>Aksi</th></tr></thead><tbody id="tabel-jurnal"></tbody></table></div>
+  </section>
+
+  <section id="hal-mingguan" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Penilaian Mingguan</h2><button class="tombol tombol-utama" data-aksi="cetak-excel">CETAK JURNAL MINGGUAN (EXCEL)</button></div>
+   <div class="kartu bilah-alat"><label class="medan">Minggu<select id="m-minggu" class="input-teks"></select></label><label class="medan">Bulan<select id="m-bulan" class="input-teks"></select></label><label class="medan">Tahun<select id="m-tahun" class="input-teks"></select></label><label class="medan">Kelas<select id="m-kelas" class="input-teks"></select></label></div>
+   <p class="redup">Skala: 1 Belum Berkembang, 2 Mulai Berkembang, 3 Berkembang Sesuai Harapan, 4 Sangat Berkembang. Urutan nilai: Bangun Pagi, Beribadah, Berolahraga, Makan Sehat, Gemar Belajar, Bermasyarakat, Tidur Cepat.</p>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>No. Induk</th><th>Nama</th><th>Kelas</th><th>Rekap jurnal</th><th>Rekomendasi</th><th>Nilai guru</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tabel-mingguan"></tbody></table></div>
+  </section>
+
+  <section id="hal-catatan" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Catatan Guru</h2></div>
+   <div class="kartu bilah-alat"><label class="medan">Minggu<select id="c-minggu" class="input-teks"></select></label><label class="medan">Bulan<select id="c-bulan" class="input-teks"></select></label><label class="medan">Tahun<select id="c-tahun" class="input-teks"></select></label><label class="medan">Kelas<select id="c-kelas" class="input-teks"></select></label></div>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>No. Induk</th><th>Nama</th><th>Kelas</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="tabel-catatan"></tbody></table></div>
+  </section>
+
+  <section id="hal-bulanan" class="halaman tumpuk disembunyikan">
+   <div class="kepala-halaman"><h2>Penilaian Bulanan</h2><button class="tombol tombol-utama" data-aksi="cetak-pdf">CETAK PENILAIAN BULANAN (PDF)</button><button class="tombol tombol-utama hanya-admin" data-aksi="laporan-bulanan">CETAK LAPORAN BULANAN (PDF)</button></div>
+   <div class="kartu bilah-alat"><label class="medan">Bulan<select id="b-bulan" class="input-teks"></select></label><label class="medan">Tahun<select id="b-tahun" class="input-teks"></select></label><label class="medan">Kelas<select id="b-kelas" class="input-teks"></select></label><label class="medan">Sampai minggu<select id="b-minggu" class="input-teks"></select></label></div>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead id="kepala-bulanan"></thead><tbody id="tabel-bulanan"></tbody></table></div>
+  </section>
+
+  <section id="hal-pengaturan" class="halaman tumpuk disembunyikan">
+   <h2>Pengaturan Sekolah</h2>
+   <form id="form-pengaturan" class="kartu grid-form">
+    <label class="medan penuh">Nama Sekolah<input id="p-nama" class="input-teks" required maxlength="120"></label>
+    <div class="medan penuh">Logo Sekolah<div class="baris"><div id="pratinjau-logo" data-kosongkan></div><input id="p-logo" type="file" accept="image/png,image/jpeg" class="input-teks"><button type="button" class="tombol tombol-bahaya" data-aksi="hapus-logo">Hapus Logo</button></div></div>
+    <label class="medan">Nama Kepala Sekolah<input id="p-kepala" class="input-teks" required maxlength="100"></label>
+    <label class="medan">NIP Kepala Sekolah<input id="p-nip" class="input-teks" required maxlength="30"></label>
+    <label class="medan">Tahun Ajaran Aktif<input id="p-ta" class="input-teks" required pattern="\d{4}/\d{4}" placeholder="2026/2027"></label>
+    <label class="medan">Tempat Tanda Tangan Default<input id="p-tempat" class="input-teks" required maxlength="60"></label>
+    <h3 class="penuh">Data Ketua Pelaksana 7 KAIH</h3>
+    <label class="medan">Nama Ketua Pelaksana<input id="p-ketua" class="input-teks" maxlength="100"></label>
+    <label class="medan">NIP Ketua Pelaksana<input id="p-nip-ketua" class="input-teks" maxlength="30"></label>
+    <div class="penuh"><button class="tombol tombol-utama" id="btn-pengaturan">Simpan Pengaturan</button></div>
+   </form>
+  </section>
+
+  <section id="hal-beranda" class="halaman tumpuk disembunyikan" data-kosongkan></section>
+  <section id="hal-isi" class="halaman tumpuk disembunyikan" data-kosongkan></section>
+  <section id="hal-riwayat" class="halaman tumpuk disembunyikan">
+   <h2>Riwayat Jurnal</h2>
+   <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>Tanggal</th><th>Dilakukan</th><th>Pengisian</th><th>TTD Wali</th><th>Aksi</th></tr></thead><tbody id="tabel-riwayat"></tbody></table></div>
+  </section>
+   <p class="jejak-pembuat">Dibuat oleh: AHMAD SHOLEH, S.Pd.</p>
+ </main>
+ <div class="lembar-menu disembunyikan" id="lembar-menu" data-kosongkan></div>
+ <nav class="tab-bar" id="tab-bar" data-kosongkan></nav>
+</div>
+
+<div class="latar-modal disembunyikan" id="latar-modal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-kepala"><h3 id="modal-judul"></h3><button class="tombol tombol-kecil" data-aksi="tutup">Tutup</button></div><div class="modal-isi" id="modal-isi" data-kosongkan></div></div></div>
+<div id="cetak" class="disembunyikan" data-kosongkan></div>
+<div id="toast" class="toast disembunyikan" role="status"></div>
+
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
